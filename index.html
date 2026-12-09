@@ -36,11 +36,12 @@
         /* Навигация */
         nav {
             display: flex; overflow-x: auto; background: white; padding: 10px 15px;
-            gap: 10px; border-bottom: 1px solid #e5e7eb;
+            gap: 8px; border-bottom: 1px solid #e5e7eb; scrollbar-width: none;
         }
+        nav::-webkit-scrollbar { display: none; }
         .tab-btn {
-            background: #f3f4f6; border: none; padding: 8px 16px; border-radius: 20px;
-            font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; white-space: nowrap;
+            background: #f3f4f6; border: none; padding: 8px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: 500; color: var(--text); cursor: pointer; white-space: nowrap;
         }
         .tab-btn.active { background: var(--primary); color: white; }
 
@@ -60,11 +61,35 @@
         .card p { font-size: 14px; line-height: 1.5; color: #374151; }
         .date { font-size: 12px; color: var(--muted); margin-top: 10px; display: block; }
 
-        /* Расписание */
-        .lesson { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
-        .lesson:last-child { border-bottom: none; }
-        .time { font-weight: bold; color: var(--primary); width: 100px; font-size: 14px; }
+        /* Списки (Расписание и Столовая) */
+        .row-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+        .row-item:last-child { border-bottom: none; }
+        .time { font-weight: bold; color: var(--primary); width: 105px; font-size: 14px; }
         .subject { flex: 1; font-size: 14px; }
+        .price { font-weight: 700; color: #059669; font-size: 14px; margin-left: 10px; }
+
+        /* Календарь событий */
+        .event-badge {
+            display: inline-block; background: #dbeafe; color: #1e40af;
+            font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
+        }
+        .event-badge.urgent { background: #fee2e2; color: #b91c1c; }
+
+        /* Электронная библиотека */
+        .dl-btn {
+            display: inline-block; margin-top: 10px; background: #eff6ff; color: var(--primary);
+            border: 1px solid #bfdbfe; padding: 7px 14px; border-radius: 8px; font-size: 13px;
+            font-weight: 600; cursor: pointer;
+        }
+
+        /* Опросы */
+        .poll-option {
+            display: block; width: 100%; text-align: left; background: #f9fafb;
+            border: 1px solid #d1d5db; padding: 10px 12px; border-radius: 8px;
+            margin-top: 8px; cursor: pointer; font-size: 14px; transition: 0.2s;
+        }
+        .poll-option:hover { background: #eff6ff; border-color: var(--primary); }
+        .poll-result { margin-top: 12px; font-size: 13px; color: #059669; font-weight: 600; display: none; }
 
         /* Форма обратной связи */
         input, textarea, select {
@@ -76,14 +101,12 @@
             padding: 12px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;
         }
 
-        /* Уведомления (всплывающее окно) */
+        /* Уведомления */
         .modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 200;
         }
-        .modal-content {
-            background: white; width: 90%; max-width: 400px; border-radius: 12px; padding: 20px;
-        }
+        .modal-content { background: white; width: 90%; max-width: 400px; border-radius: 12px; padding: 20px; }
         .close-btn { float: right; cursor: pointer; font-weight: bold; color: var(--muted); }
     </style>
 </head>
@@ -97,13 +120,17 @@
 <nav>
     <button class="tab-btn active" onclick="showTab('news', this)">Новости</button>
     <button class="tab-btn" onclick="showTab('schedule', this)">Расписание</button>
+    <button class="tab-btn" onclick="showTab('calendar', this)">Календарь</button>
+    <button class="tab-btn" onclick="showTab('library', this)">Библиотека</button>
+    <button class="tab-btn" onclick="showTab('canteen', this)">Столовая</button>
+    <button class="tab-btn" onclick="showTab('polls', this)">Опросы</button>
     <button class="tab-btn" onclick="showTab('events', this)">Мероприятия</button>
     <button class="tab-btn" onclick="showTab('feedback', this)">Обратная связь</button>
     <button class="tab-btn" onclick="showTab('archive', this)">Архив</button>
 </nav>
 
 <div class="container">
-    <!-- РАЗДЕЛ: НОВОСТИ -->
+    <!-- 1. НОВОСТИ -->
     <div id="news" class="section active">
         <div class="card pinned">
             <span class="pin-label">📌 ВАЖНОЕ ОБЪЯВЛЕНИЕ</span>
@@ -111,115 +138,65 @@
             <p>Уважаемые студенты! В связи с проведением конференции вторая пара (Информатика) переносится из 304 ауд. в актовый зал.</p>
             <span class="date">Сегодня, 10:15 • Администрация</span>
         </div>
-
         <div class="card">
             <h3>Сбор заявок на повышенную стипендию</h3>
             <p>Прием портфолио за прошлый семестр открыт до 20 числа. Документы принимаются в 105 кабинете с 9:00 до 16:00.</p>
             <span class="date">Вчера, 14:30 • Учебная часть</span>
         </div>
-
-        <div class="card">
-            <h3>График пересдачи задолженностей</h3>
-            <p>Опубликован актуальный график консультаций и пересдач по общеобразовательным дисциплинам.</p>
-            <span class="date">2 дня назад • Деканат</span>
-        </div>
     </div>
 
-    <!-- РАЗДЕЛ: РАСПИСАНИЕ -->
+    <!-- 2. РАСПИСАНИЕ -->
     <div id="schedule" class="section">
         <div class="card">
             <h3>Расписание на сегодня (Группа ИС-21)</h3>
-            <div class="lesson"><span class="time">08:30 - 10:00</span><span class="subject">Математика (ауд. 201)</span></div>
-            <div class="lesson"><span class="time">10:15 - 11:45</span><span class="subject">Информатика (Актовый зал — ПЕРЕНОС)</span></div>
-            <div class="lesson"><span class="time">12:15 - 13:45</span><span class="subject">Иностранный язык (ауд. 112)</span></div>
-            <div class="lesson"><span class="time">14:00 - 15:30</span><span class="subject">Физкультура (Спортзал)</span></div>
+            <div class="row-item"><span class="time">08:30 - 10:00</span><span class="subject">Математика (ауд. 201)</span></div>
+            <div class="row-item"><span class="time">10:15 - 11:45</span><span class="subject">Информатика (Актовый зал — ПЕРЕНОС)</span></div>
+            <div class="row-item"><span class="time">12:15 - 13:45</span><span class="subject">Иностранный язык (ауд. 112)</span></div>
+            <div class="row-item"><span class="time">14:00 - 15:30</span><span class="subject">Физкультура (Спортзал)</span></div>
         </div>
     </div>
 
-    <!-- РАЗДЕЛ: МЕРОПРИЯТИЯ -->
-    <div id="events" class="section">
+    <!-- 3. КАЛЕНДАРЬ ВАЖНЫХ СОБЫТИЙ -->
+    <div id="calendar" class="section">
         <div class="card">
-            <h3>🏆 Хакатон «Цифровой прорыв»</h3>
-            <p>Приглашаем команды от 2 до 4 человек. Главный приз — стажировка в IT-компании и ценные призы.</p>
-            <span class="date">Дата: 15 числа в 12:00</span>
+            <span class="event-badge urgent">Через 3 дня • Сдача работ</span>
+            <h3>Крайний срок сдачи курсовых проектов</h3>
+            <p>Всем студентам 2–3 курсов необходимо загрузить электронную версию курсовой работы и сдать печатный вариант руководителю.</p>
+            <span class="date">📅 12 декабря, до 17:00</span>
         </div>
         <div class="card">
-            <h3>🚌 Экскурсия в технопарк</h3>
-            <p>Бесплатная поездка для студентов старших курсов. Количество мест ограничено, запись у кураторов.</p>
-            <span class="date">Дата: 22 числа в 10:00</span>
+            <span class="event-badge">Зачётная неделя</span>
+            <h3>Начало зимней зачётной сессии</h3>
+            <p>Допуск к зачётам осуществляется при отсутствии академических задолженностей по практическим работам.</p>
+            <span class="date">📅 21 – 26 декабря</span>
         </div>
-    </div>
-
-    <!-- РАЗДЕЛ: ОБРАТНАЯ СВЯЗЬ -->
-    <div id="feedback" class="section">
         <div class="card">
-            <h3>Задать вопрос или предложить идею</h3>
-            <p style="margin-bottom: 15px;">Ваше обращение поступит напрямую в администрацию колледжа.</p>
-            <form onsubmit="sendFeedback(event)">
-                <label>Ваше имя и группа</label>
-                <input type="text" placeholder="Например: Иван Иванов, ИС-21" required>
-                <label>Тема обращения</label>
-                <select>
-                    <option>Вопрос по расписанию</option>
-                    <option>Предложение по улучшению</option>
-                    <option>Справки и документы</option>
-                </select>
-                <label>Сообщение</label>
-                <textarea rows="4" placeholder="Опишите ваш вопрос или идею..." required></textarea>
-                <button type="submit" class="submit-btn">Отправить сообщение</button>
-            </form>
+            <span class="event-badge">Экзамен</span>
+            <h3>Экзамен по дисциплине «Базы данных»</h3>
+            <p>Консультация состоится за день до экзамена в 302 аудитории.</p>
+            <span class="date">📅 28 декабря в 09:00 • Ауд. 305</span>
         </div>
     </div>
 
-    <!-- РАЗДЕЛ:АРХИВ -->
-    <div id="archive" class="section">
+    <!-- 4. ЭЛЕКТРОННАЯ БИБЛИОТЕКА -->
+    <div id="library" class="section">
         <div class="card">
-            <h3>Итоги осеннего спортивного фестиваля</h3>
-            <p>Поздравляем сборную нашего колледжа с 1 местом в областных соревнованиях!</p>
-            <span class="date">Архив • Прошлый месяц</span>
+            <h3>📘 Методичка по оформлению курсовых и дипломных работ (ГОСТ)</h3>
+            <p>Актуальные требования к шрифтам, отступам, списку литературы и титульному листу.</p>
+            <button class="dl-btn" onclick="downloadFile('Методичка_ГОСТ.pdf')">⬇ Скачать PDF (1.4 МБ)</button>
+        </div>
+        <div class="card">
+            <h3>💻 Конспект лекций: Основы веб-разработки (HTML, CSS, JS)</h3>
+            <p>Полный курс лекций с примерами кода и шпаргалкой по тегам для подготовки к экзамену.</p>
+            <button class="dl-btn" onclick="downloadFile('Конспект_Веб_разработка.pdf')">⬇ Скачать PDF (3.2 МБ)</button>
+        </div>
+        <div class="card">
+            <h3>📊 Презентации по высшей математике (1–2 семестр)</h3>
+            <p>Сборник формул, разобранных задач и билетов к зимней сессии.</p>
+            <button class="dl-btn" onclick="downloadFile('Математика_билеты.zip')">⬇ Скачать архив (5.8 МБ)</button>
         </div>
     </div>
-</div>
 
-<!-- ОКНО УВЕДОМЛЕНИЙ -->
-<div class="modal" id="notifModal">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeNotifs()">✕</span>
-        <h3 style="margin-bottom: 15px;">🔔 Срочные оповещения</h3>
-        <div class="card" style="background: #eff6ff;">
-            <p><strong>Перенос пары!</strong> Информатика сегодня пройдет в актовом зале.</p>
-            <span class="date">10 минут назад</span>
-        </div>
-        <div class="card" style="background: #eff6ff;">
-            <p><strong>Напоминание:</strong> Завтра последний день сдачи справок в 105 каб.</p>
-            <span class="date">2 часа назад</span>
-        </div>
-    </div>
-</div>
-
-<script>
-    function showTab(tabId, btn) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    function openNotifs() {
-        document.getElementById('notifModal').style.display = 'flex';
-        document.getElementById('badge').style.display = 'none';
-    }
-
-    function closeNotifs() {
-        document.getElementById('notifModal').style.display = 'none';
-    }
-
-    function sendFeedback(e) {
-        e.preventDefault();
-        alert('✅ Ваше сообщение успешно отправлено администрации! Ожидайте ответа.');
-        e.target.reset();
-    }
-</script>
-
-</body>
-</html>
+    <!-- 5. МЕНЮ СТОЛОВОЙ -->
+    <div id="canteen" class="section">
+        <div class="card">
