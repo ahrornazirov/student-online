@@ -130,7 +130,6 @@
 </nav>
 
 <div class="container">
-    <!-- 1. НОВОСТИ -->
     <div id="news" class="section active">
         <div class="card pinned">
             <span class="pin-label">📌 ВАЖНОЕ ОБЪЯВЛЕНИЕ</span>
@@ -145,7 +144,6 @@
         </div>
     </div>
 
-    <!-- 2. РАСПИСАНИЕ -->
     <div id="schedule" class="section">
         <div class="card">
             <h3>Расписание на сегодня (Группа ИС-21)</h3>
@@ -156,7 +154,6 @@
         </div>
     </div>
 
-    <!-- 3. КАЛЕНДАРЬ ВАЖНЫХ СОБЫТИЙ -->
     <div id="calendar" class="section">
         <div class="card">
             <span class="event-badge urgent">Через 3 дня • Сдача работ</span>
@@ -178,7 +175,6 @@
         </div>
     </div>
 
-    <!-- 4. ЭЛЕКТРОННАЯ БИБЛИОТЕКА -->
     <div id="library" class="section">
         <div class="card">
             <h3>📘 Методичка по оформлению курсовых и дипломных работ (ГОСТ)</h3>
@@ -197,6 +193,126 @@
         </div>
     </div>
 
-    <!-- 5. МЕНЮ СТОЛОВОЙ -->
     <div id="canteen" class="section">
         <div class="card">
+            <h3>🍽 Меню столовой на сегодня</h3>
+            <p style="margin-bottom: 12px; color: var(--muted); font-size: 13px;">Время работы: Пн–Пт с 08:00 до 16:30 (Большая перемена: 11:45 – 12:15)</p>
+            <div class="row-item"><span class="subject">Суп куриный с лапшой (250 мл)</span><span class="price">65 ₽</span></div>
+            <div class="row-item"><span class="subject">Пюре картофельное с котлетой домашней</span><span class="price">120 ₽</span></div>
+            <div class="row-item"><span class="subject">Плов с курицей (250 г)</span><span class="price">135 ₽</span></div>
+            <div class="row-item"><span class="subject">Салат «Витаминный» из свежей капусты</span><span class="price">45 ₽</span></div>
+            <div class="row-item"><span class="subject">Пирожок печёный с картошкой / яблоком</span><span class="price">35 ₽</span></div>
+            <div class="row-item"><span class="subject">Компот из сухофруктов / Чай с лимоном</span><span class="price">25 ₽</span></div>
+        </div>
+    </div>
+
+    <div id="polls" class="section">
+        <div class="card">
+            <h3>📊 Опрос: Какое мероприятие провести в конце семестра?</h3>
+            <p>Выберите один вариант — ваш голос поможет студсовету спланировать программу:</p>
+            <button class="poll-option" onclick="vote('poll1', 'Киберспортивный турнир (54%)')">🎮 Киберспортивный турнир по CS2 / Dota 2</button>
+            <button class="poll-option" onclick="vote('poll1', 'Интеллектуальный квиз (28%)')">🧠 Интеллектуальный квиз между группами</button>
+            <button class="poll-option" onclick="vote('poll1', 'Новогодний концерт (18%)')">🎵 Новогодний концерт и дискотека</button>
+            <div class="poll-result" id="poll1"></div>
+        </div>
+        <div class="card">
+            <h3>☕ Предложение: Нужен ли дополнительный кофейный аппарат на 3 этаже?</h3>
+            <button class="poll-option" onclick="vote('poll2', 'Да, нужен (82%)')">👍 Да, на 3 этаже не хватает</button>
+            <button class="poll-option" onclick="vote('poll2', 'Хватает на 1 этаже (18%)')">👎 Нет, хватает аппарата на 1 этаже</button>
+            <div class="poll-result" id="poll2"></div>
+        </div>
+    </div>
+
+    <div id="events" class="section">
+        <div class="card">
+            <h3>🏆 Хакатон «Цифровой прорыв»</h3>
+            <p>Приглашаем команды от 2 до 4 человек. Главный приз — стажировка в IT-компании и ценные призы.</p>
+            <span class="date">Дата: 15 числа в 12:00</span>
+        </div>
+        <div class="card">
+            <h3>🚌 Экскурсия в технопарк</h3>
+            <p>Бесплатная поездка для студентов старших курсов. Количество мест ограничено, запись у кураторов.</p>
+            <span class="date">Дата: 22 числа в 10:00</span>
+        </div>
+    </div>
+
+    <div id="feedback" class="section">
+        <div class="card">
+            <h3>Задать вопрос или предложить идею</h3>
+            <p style="margin-bottom: 15px;">Ваше обращение поступит напрямую в администрацию колледжа.</p>
+            <form onsubmit="sendFeedback(event)">
+                <label>Ваше имя и группа</label>
+                <input type="text" placeholder="Например: Иван Иванов, ИС-21" required>
+                <label>Тема обращения</label>
+                <select>
+                    <option>Вопрос по расписанию</option>
+                    <option>Предложение по улучшению</option>
+                    <option>Справки и документы</option>
+                </select>
+                <label>Сообщение</label>
+                <textarea rows="4" placeholder="Опишите ваш вопрос или идею..." required></textarea>
+                <button type="submit" class="submit-btn">Отправить сообщение</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="archive" class="section">
+        <div class="card">
+            <h3>Итоги осеннего спортивного фестиваля</h3>
+            <p>Поздравляем сборную нашего колледжа с 1 местом в областных соревнованиях!</p>
+            <span class="date">Архив • Прошлый месяц</span>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="notifModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeNotifs()">✕</span>
+        <h3 style="margin-bottom: 15px;">🔔 Срочные оповещения</h3>
+        <div class="card" style="background: #eff6ff;">
+            <p><strong>Перенос пары!</strong> Информатика сегодня пройдет в актовом зале.</p>
+            <span class="date">10 минут назад</span>
+        </div>
+        <div class="card" style="background: #eff6ff;">
+            <p><strong>Напоминание:</strong> Завтра последний день сдачи справок в 105 каб.</p>
+            <span class="date">2 часа назад</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function openNotifs() {
+        document.getElementById('notifModal').style.display = 'flex';
+        document.getElementById('badge').style.display = 'none';
+    }
+
+    function closeNotifs() {
+        document.getElementById('notifModal').style.display = 'none';
+    }
+
+    function downloadFile(fileName) {
+        alert('📥 Началась загрузка файла: ' + fileName);
+    }
+
+    function vote(pollId, resultText) {
+        const res = document.getElementById(pollId);
+        res.style.display = 'block';
+        res.innerText = '✅ Ваш голос учтён! Лидирует: ' + resultText;
+    }
+
+    function sendFeedback(e) {
+        e.preventDefault();
+        alert('✅ Ваше сообщение успешно отправлено администрации! Ожидайте ответа.');
+        e.target.reset();
+    }
+</script>
+
+</body>
+</html>
