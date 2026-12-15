@@ -91,32 +91,3 @@ footer{background:#1e293b;color:#94a3b8;padding:22px 20px;margin-top:30px;font-s
     <h2 class="stitle" style="margin-top:20px">📚 Новое в библиотеке</h2>
     <div class="card srch"><h3>📘 Методичка по курсовым работам (ГОСТ)</h3><p>Правила оформления титульного листа, таблиц и списка литературы.</p><button class="abtn" onclick="alert('📥 Скачивание: Методичка_ГОСТ.pdf')">⬇ Скачать PDF</button></div>
   </div>
-
-  <div id="news" class="sec">
-    <h2 class="stitle">Все объявления</h2>
-    <div class="fbar">
-      <button class="fbtn active" onclick="flt('.n-it','cat','all',this)">Все</button>
-      <button class="fbtn" onclick="flt('.n-it','cat','urg',this)">Срочно</button>
-      <button class="fbtn" onclick="flt('.n-it','cat','std',this)">Учёба</button>
-      <button class="fbtn" onclick="flt('.n-it','cat','evt',this)">Мероприятия</button>
-    </div>
-    <div id="nCont">
-      <div class="card n-it srch" data-cat="urg"><div class="ctop"><spanclass="tag urg">Срочно</span><button class="fav" onclick="togFav(this,'Изменение расписания','Перенос пары в актовый зал.')">☆ В избранное</button></div><h3>Изменение расписания занятий</h3><p>Вторая пара (Информатика) переносится в актовый зал.</p></div>
-      <div class="card n-it srch" data-cat="std"><div class="ctop"><span class="tag">Учёба</span><button class="fav" onclick="togFav(this,'Повышенная стипендия','Приём документов в 105 каб.')">☆ В избранное</button></div><h3>Сбор заявок на повышенную стипендию</h3><p>Приём портфолио открыт до 20 числа в 105 кабинете.</p></div>
-      <div class="card n-it srch" data-cat="evt"><div class="ctop"><span class="tag">Мероприятия</span><button class="fav" onclick="togFav(this,'IT-хакатон','Регистрация команд 2-4 человека.')">☆ В избранное</button></div><h3>Открыта регистрация на IT-хакатон</h3><p>Приглашаются команды от 2 до 4 человек. Участие бесплатное.</p></div>
-    </div>
-  </div>
-
-  <div id="sched" class="sec">
-    <h2 class="stitle">Расписание занятий (Группа ИС-21)</h2>
-    <div class="card srch"><table><tr><th>Время</th><th>Предмет</th><th>Аудитория</th><th>Преподаватель</th></tr>
-      <tr><td>08:30–10:00</td><td>Высшая математика</td><td>Ауд. 201</td><td>Смирнова Е.В.</td></tr>
-      <tr><td>10:15–11:45</td><td>Информатика</td><td><b>Актовый зал (Перенос)</b></td><td>Козлов А.И.</td></tr>
-      <tr><td>12:15–13:45</td><td>Иностранный язык</td><td>Ауд. 112</td><td>Петрова М.С.</td></tr>
-      <tr><td>14:00–15:30</td><td>Физкультура</td><td>Спортзал</td><td>Волков Д.Н.</td></tr>
-    </table></div>
-  </div>
-
-  <div id="lib" class="sec">
-    <h2 class="stitle">Электронная библиотека</h2>
-    <div class="card srch"><h3>📘 Методичка по курсовым и дипломным работам (ГОСТ)</h3><p>Требования к оформлению текста и списка источников.</p><button class="abtn" onclick="alert('📥 Загрузка: Методичка_ГОСТ.pdf')">⬇ Скачать PDF</button></div>
