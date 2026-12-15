@@ -90,4 +90,122 @@ footer{background:#1e293b;color:#94a3b8;padding:22px 20px;margin-top:30px;font-s
     <div class="card srch"><div class="ctop"><span class="tag">Учёба</span><button class="fav" onclick="togFav(this,'Сдача практических работ','Закрыть долги до зачётной недели.')">☆ В избранное</button></div><h3>Срок сдачи практических работ</h3><p>Напоминаем студентам 1–3 курсов о необходимости сдать все лабораторные до пятницы.</p></div>
     <h2 class="stitle" style="margin-top:20px">📚 Новое в библиотеке</h2>
     <div class="card srch"><h3>📘 Методичка по курсовым работам (ГОСТ)</h3><p>Правила оформления титульного листа, таблиц и списка литературы.</p><button class="abtn" onclick="alert('📥 Скачивание: Методичка_ГОСТ.pdf')">⬇ Скачать PDF</button></div>
+  </div><div id="news" class="sec">
+    <h2 class="stitle">Все объявления</h2>
+    <div class="fbar">
+      <button class="fbtn active" onclick="flt('.n-it','cat','all',this)">Все</button>
+      <button class="fbtn" onclick="flt('.n-it','cat','urg',this)">Срочно</button>
+      <button class="fbtn" onclick="flt('.n-it','cat','std',this)">Учёба</button>
+      <button class="fbtn" onclick="flt('.n-it','cat','evt',this)">Мероприятия</button>
+    </div>
+    <div id="nCont">
+      <div class="card n-it srch" data-cat="urg"><div class="ctop"><span class="tag urg">Срочно</span><button class="fav" onclick="togFav(this,'Изменение расписания','Перенос пары в актовый зал.')">☆ В избранное</button></div><h3>Изменение расписания занятий</h3><p>Вторая пара (Информатика) переносится в актовый зал.</p></div>
+      <div class="card n-it srch" data-cat="std"><div class="ctop"><span class="tag">Учёба</span><button class="fav" onclick="togFav(this,'Повышенная стипендия','Приём документов в 105 каб.')">☆ В избранное</button></div><h3>Сбор заявок на повышенную стипендию</h3><p>Приём портфолио открыт до 20 числа в 105 кабинете.</p></div>
+      <div class="card n-it srch" data-cat="evt"><div class="ctop"><span class="tag">Мероприятия</span><button class="fav" onclick="togFav(this,'IT-хакатон','Регистрация команд 2-4 человека.')">☆ В избранное</button></div><h3>Открыта регистрация на IT-хакатон</h3><p>Приглашаются команды от 2 до 4 человек. Участие бесплатное.</p></div>
+    </div>
   </div>
+
+  <div id="sched" class="sec">
+    <h2 class="stitle">Расписание занятий (Группа ИС-21)</h2>
+    <div class="card srch"><table><tr><th>Время</th><th>Предмет</th><th>Аудитория</th><th>Преподаватель</th></tr>
+      <tr><td>08:30–10:00</td><td>Высшая математика</td><td>Ауд. 201</td><td>Смирнова Е.В.</td></tr>
+      <tr><td>10:15–11:45</td><td>Информатика</td><td><b>Актовый зал (Перенос)</b></td><td>Козлов А.И.</td></tr>
+      <tr><td>12:15–13:45</td><td>Иностранный язык</td><td>Ауд. 112</td><td>Петрова М.С.</td></tr>
+      <tr><td>14:00–15:30</td><td>Физкультура</td><td>Спортзал</td><td>Волков Д.Н.</td></tr>
+    </table></div>
+  </div>
+
+  <div id="lib" class="sec">
+    <h2 class="stitle">Электронная библиотека</h2>
+    <div class="card srch"><h3>📘 Методичка по курсовым и дипломным работам (ГОСТ)</h3><p>Требования к оформлению текста и списка источников.</p><button class="abtn" onclick="alert('📥 Загрузка: Методичка_ГОСТ.pdf')">⬇ Скачать PDF</button></div>
+    <div class="card srch"><h3>💻 Конспект лекций по веб-разработке (HTML, CSS, JS)</h3><p>Базовый курс по вёрстке веб-страниц и скриптам.</p><button class="abtn" onclick="alert('📥 Загрузка: Конспект_Веб.pdf')">⬇ Скачать PDF</button></div>
+  </div>
+
+  <div id="events" class="sec">
+    <h2 class="stitle">Афиша мероприятий по интересам</h2>
+    <div class="fbar">
+      <button class="fbtn active" onclick="flt('.e-it','int','all',this)">Все интересы</button>
+      <button class="fbtn" onclick="flt('.e-it','int','it',this)">💻 Наука и IT</button>
+      <button class="fbtn" onclick="flt('.e-it','int','sp',this)">⚽ Спорт</button>
+      <button class="fbtn" onclick="flt('.e-it','int','art',this)">🎵 Творчество</button>
+    </div>
+    <div class="card e-it srch" data-int="art"><span class="tag">🎵 Творчество</span><h3 style="margin-top:6px">Студенческий фестиваль «Таланты колледжа»</h3><p>Вокал, танцы, стендап. Дата: 18 декабря в 17:00.</p><button class="abtn pri" onclick="alert('✅ Вы записаны на фестиваль!')">Записаться</button></div>
+    <div class="card e-it srch" data-int="it"><span class="tag">💻 Наука и IT</span><h3 style="margin-top:6px">Хакатон «Цифровой прорыв»</h3><p>Разработка веб-сервисов за 24 часа. Дата: 20 декабря.</p><button class="abtn pri" onclick="alert('✅ Команда записана на хакатон!')">Записаться</button></div>
+    <div class="card e-it srch" data-int="sp"><span class="tag">⚽ Спорт</span><h3 style="margin-top:6px">Кубок колледжа по волейболу</h3><p>Турнир среди команд 1–4 курсов. Дата: 22 декабря.</p><button class="abtn pri" onclick="alert('✅ Заявка принята!')">Записаться</button></div>
+  </div>
+
+  <div id="cal" class="sec">
+    <h2 class="stitle">Календарь важных дат</h2>
+    <div class="card srch"><span class="tag urg">Дедлайн</span><h3 style="margin-top:6px">18 декабря — Сдача курсовых проектов</h3><p>Загрузка работы и сдача бумажного экземпляра на кафедру.</p></div>
+    <div class="card srch"><span class="tag">Сессия</span><h3 style="margin-top:6px">21–26 декабря — Зимняя зачётная неделя</h3><p>Сдача зачётов по графику учебной части.</p></div>
+    <div class="card srch"><span class="tag">Отдых</span><h3 style="margin-top:6px">30 декабря – 11 января — Зимние каникулы</h3><p>Выход на учёбу во втором семестре — 12 января.</p></div>
+  </div>
+
+  <div id="faq" class="sec">
+    <h2 class="stitle">Часто задаваемые вопросы (FAQ)</h2>
+    <details class="srch"><summary>Где и как заказать справку об обучении?</summary><p>В разделе «Обратная связь» или в 105 кабинете. Срок готовности — 1 рабочий день.</p></details>
+    <details class="srch"><summary>Как оформить повышенную стипендию?</summary><p>Сдать копии грамот и достижений за семестр куратору или в 105 кабинет до 20 числа.</p></details>
+    <details class="srch"><summary>Как подключиться к бесплатному Wi-Fi в корпусе?</summary><p>Логин и пароль от сети «Student_Free» выдаёт куратор группы.</p></details>
+  </div>
+
+  <div id="fb" class="sec">
+    <h2 class="stitle">Обратная связь и заказ справок</h2>
+    <div class="card"><form onsubmit="sendFb(event)">
+      <label>Ваше ФИО и группа</label><input id="fbN" class="inp" required placeholder="Иван Иванов, ИС-21">
+      <label>Тема</label><select id="fbT" class="inp"><option>Вопрос по расписанию</option><option>Заказ справки</option><option>Предложение</option></select>
+      <label>Сообщение</label><textarea id="fbM" class="inp" rows="3" required></textarea>
+      <button type="submit" class="abtn pri">Отправить обращение</button>
+    </form></div>
+  </div>
+
+  <div id="favs" class="sec"><h2 class="stitle">⭐ Сохранённое в избранное</h2><div id="favList"><div class="card">Список пуст. Нажмите «☆ В избранное» на любой новости.</div></div></div>
+</main>
+
+<aside>
+  <div class="sbox-r"><h4>⏰ Расписание на сегодня</h4><ul class="slist"><li><strong>08:30–10:00</strong> Высшая математика (201)</li><li><strong>10:15–11:45</strong> Информатика (Акт. зал)</li><li><strong>12:15–13:45</strong> Иностранный язык (112)</li></ul></div>
+  <div class="sbox-r"><h4>📅 Ближайшие даты</h4><ul class="slist"><li><strong>18 декабря</strong> Сдача курсовых</li><li><strong>20 декабря</strong> IT-хакатон</li><li><strong>21 декабря</strong> Зачётная неделя</li></ul></div>
+  <div class="sbox-r"><h4>📞 Контакты</h4><ul class="slist"><li><strong>Учебная часть</strong> Каб. 105 • +7 (495) 123-45-67</li><li><strong>Библиотека</strong> Каб. 204 • 09:00–17:00</li></ul></div>
+</aside>
+</div>
+
+<footer>© 2026 Студент Онлайн 2.0 • Единая информационная платформа учебного заведения</footer>
+
+<div class="modal" id="nMod"><div class="mcont"><span class="close" onclick="closeM('nMod')">✕</span><h3 style="margin-bottom:12px">🔔 Уведомления</h3><div class="card" style="background:#eff6ff"><b>Перенос пары!</b> Информатика пройдёт в актовом зале.</div><div class="card" style="background:#eff6ff"><b>Напоминание:</b> Сдача лабораторных до пятницы.</div></div></div>
+
+<div class="modal" id="aMod"><div class="mcont"><span class="close" onclick="closeM('aMod')">✕</span><h3 style="margin-bottom:12px">🔐 Панель администратора</h3>
+  <div id="aLog"><p style="font-size:13px">Пароль администратора (<b>1234</b>):</p><input type="password" id="aPass" class="inp"><button class="abtn pri" onclick="chkAdm()">Войти</button></div>
+  <div id="aPan" style="display:none">
+    <h4>Добавить объявление</h4><input id="nTit" class="inp" placeholder="Заголовок"><textarea id="nTxt" class="inp" rows="2" placeholder="Текст"></textarea><button class="abtn pri" onclick="addN()">Опубликовать</button>
+    <h4 style="margin-top:14px">Заявки студентов</h4><div id="aReq" style="font-size:13px;color:var(--mut);margin-top:6px">Заявок пока нет.</div>
+  </div>
+</div></div>
+
+<script>
+let favs=[],reqs=[];
+function go(id,idx){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-l').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(idx>=0)document.querySelectorAll('.nav-l')[idx].classList.add('active');
+}
+function doSearch(){
+  const q=document.getElementById('qInp').value.toLowerCase().trim(),res=document.getElementById('sRes'),lst=document.getElementById('sList');
+  if(!q){clearS();return}
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));res.classList.add('active');lst.innerHTML='';
+  let c=0;document.querySelectorAll('.srch').forEach(el=>{if(el.innerText.toLowerCase().includes(q)){lst.appendChild(el.cloneNode(true));c++}});
+  if(!c)lst.innerHTML='<div class="card">Ничего не найдено.</div>';
+}
+function clearS(){document.getElementById('qInp').value='';go('home',0)}
+function flt(sel,attr,val,btn){
+  btn.parentElement.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll(sel).forEach(el=>el.style.display=(val==='all'||el.getAttribute('data-'+attr)===val)?'block':'none');
+}
+function togFav(btn,t,d){
+  const i=favs.findIndex(x=>x.t===t);
+  if(i===-1){favs.push({t,d});btn.classList.add('on');btn.innerText='★ В избранном'}
+  else{favs.splice(i,1);btn.classList.remove('on');btn.innerText='☆ В избранное'}
+  document.getElementById('fCnt').innerText=favs.length;
+  document.getElementById('favList').innerHTML=favs.length?favs.map(x=>`<div class="card"><h3>⭐ ${x.t}</h3><p>${x.d}</p></div>`).join(''):'<div class="card">Список пуст.</div>';
+}
+function openM(id){document.getElementById(id).style.display='flex'}
+function closeM(id){document.getElementById(id).style.display='none'}
