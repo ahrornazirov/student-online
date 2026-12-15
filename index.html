@@ -1,144 +1,122 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Студент Онлайн 2.0 — Студенческая цифровая платформа</title>
-    <style>
-        :root {
-            --primary: #1d4ed8;
-            --primary-hover: #1e40af;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --accent: #eff6ff;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
-
-        /* Шапка сайта */
-        header { background: #ffffff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-        .header-top { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-        .logo-icon { background: var(--primary); color: white; width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-        .logo-text h1 { font-size: 20px; font-weight: 700; color: var(--text); }
-        .logo-text span { font-size: 12px; color: var(--muted); display: block; }
-
-        .header-actions { display: flex; gap: 10px; align-items: center; }
-        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
-        .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
-        .badge { background: #dc2626; color: white; border-radius: 10px; padding: 1px 6px; font-size: 11px; margin-left: 4px; }
-
-        /* Навигационная панель */
-        nav { background: var(--primary); }
-        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; }
-        .nav-link { background: transparent; border: none; color: rgba(255, 255, 255, 0.88); padding: 13px 16px; font-size: 14px; font-weight: 500; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
-        .nav-link:hover { color: white; background: rgba(255, 255, 255, 0.1); }
-        .nav-link.active { color: white; border-bottom-color: #fbbf24; background: rgba(0, 0, 0, 0.15); }
-
-        /* Приветственный баннер + Единый поиск */
-        .hero { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: white; padding: 32px 24px; }
-        .hero-inner { max-width: 1200px; margin: 0 auto; }
-        .hero h2 { font-size: 26px; margin-bottom: 8px; }
-        .hero p { font-size: 15px; opacity: 0.9; margin-bottom: 20px; }
-        .global-search { display: flex; max-width: 720px; background: white; border-radius: 8px; padding: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        .global-search input { flex: 1; border: none; padding: 10px 14px; font-size: 15px; outline: none; color: var(--text); }
-        .global-search button { background: var(--primary); color: white; border: none; padding: 10px 22px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-
-        /* Основная двухколоночная сетка */
-        .main-wrapper { max-width: 1200px; width: 100%; margin: 28px auto; padding: 0 24px; display: grid; grid-template-columns: 1fr 330px; gap: 28px; flex: 1; }
-        @media (max-width: 850px) { .main-wrapper { grid-template-columns: 1fr; } }
-
-        .section { display: none; }
-        .section.active { display: block; }
-        .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
-        .section-title { font-size: 21px; color: var(--text); }
-
-        /* Фильтры */
-        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-        .filter-btn { background: white; border: 1px solid #cbd5e1; color: var(--text); padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; }
-        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-        /* Карточки */
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position: relative; }
-        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .tag { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; background: var(--accent); color: var(--primary); }
-        .tag.urgent { background: #fee2e2; color: #b91c1c; }
-        .tag.study { background: #e0f2fe; color: #0369a1; }
-        .fav-btn { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted); }
-        .fav-btn.saved { background: #fef3c7; border-color: #f59e0b; color: #b45309; font-weight: 600; }
-        .card h3 { font-size: 18px; margin-bottom: 8px; color: var(--text); }
-        .card p { font-size: 14px; line-height: 1.6; color: #334155; }
-        .meta { font-size: 13px; color: var(--muted); margin-top: 12px; display: block; }
-
-        /* Кнопки действий */
-        .action-btn { display: inline-block; margin-top: 12px; background: var(--accent); color: var(--primary); border: 1px solid #bfdbfe; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
-        .action-btn.primary { background: var(--primary); color: white; border: none; }
-
-        /* Таблицы */
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
-        th { background: #f8fafc; color: var(--muted); font-weight: 600; }
-
-        /* FAQ (Частые вопросы) */
-        details { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
-        summary { font-weight: 600; font-size: 15px; cursor: pointer; color: var(--text); }
-        details p { margin-top: 10px; font-size: 14px; color: #475569; line-height: 1.5; }
-
-        /* Боковая колонка */
-        .sidebar-box { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-bottom: 20px; }
-        .sidebar-box h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-        .sidebar-list { list-style: none; }
-        .sidebar-list li { padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
-        .sidebar-list li:last-child { border-bottom: none; }
-        .sidebar-list strong { color: var(--primary); display: block; font-size: 13px; }
-
-        /* Формы */
-        .form-input { width: 100%; padding: 10px 12px; margin-top: 6px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-        .submit-btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
-
-        /* Подвал сайта */
-        footer { background: #1e293b; color: #94a3b8; padding: 28px 24px; margin-top: 40px; font-size: 14px; }
-        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-        footer strong { color: white; display: block; margin-bottom: 6px; }
-
-        /* Модальные окна */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); justify-content: center; align-items: center; z-index: 200; }
-        .modal-content { background: white; width: 90%; max-width: 500px; border-radius: 8px; padding: 24px; max-height: 85vh; overflow-y: auto; }
-        .close-btn { float: right; cursor: pointer; font-size: 18px; color: var(--muted); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Студент Онлайн 2.0 — Цифровая платформа</title>
+<style>
+:root{--p:#1d4ed8;--bg:#f1f5f9;--txt:#0f172a;--mut:#64748b;--brd:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg);color:var(--txt);display:flex;flex-direction:column;min-height:100vh}
+header{background:#fff;border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:100}
+.htop{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-ic{background:var(--p);color:#fff;width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.btn-o{background:#fff;border:1px solid var(--brd);padding:7px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600}
+.badge{background:#dc2626;color:#fff;border-radius:10px;padding:1px 6px;font-size:11px}
+nav{background:var(--p)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap}
+.nav-l{background:none;border:none;color:rgba(255,255,255,.85);padding:12px 15px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
+.nav-l.active,.nav-l:hover{color:#fff;background:rgba(0,0,0,.15);border-bottom-color:#fbbf24}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:28px 20px}
+.hero-in{max-width:1200px;margin:0 auto}
+.sbox{display:flex;max-width:700px;background:#fff;border-radius:8px;padding:5px;margin-top:15px}
+.sbox input{flex:1;border:none;padding:9px 12px;font-size:14px;outline:none}
+.sbox button{background:var(--p);color:#fff;border:none;padding:9px 20px;border-radius:6px;font-weight:600;cursor:pointer}
+.wrap{max-width:1200px;width:100%;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 310px;gap:24px;flex:1}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}}
+.sec{display:none}.sec.active{display:block}
+.stitle{font-size:20px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--brd)}
+.card{background:#fff;border:1px solid var(--brd);border-radius:8px;padding:18px;margin-bottom:14px}
+.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;background:#eff6ff;color:var(--p)}
+.tag.urg{background:#fee2e2;color:#b91c1c}
+.fav{background:none;border:1px solid var(--brd);border-radius:5px;padding:3px 8px;font-size:12px;cursor:pointer}
+.fav.on{background:#fef3c7;border-color:#f59e0b;color:#b45309;font-weight:600}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fbtn{background:#fff;border:1px solid #cbd5e1;padding:6px 12px;border-radius:6px;font-size:13px;cursor:pointer}
+.fbtn.active{background:var(--p);color:#fff;border-color:var(--p)}
+.abtn{margin-top:10px;background:#eff6ff;color:var(--p);border:1px solid #bfdbfe;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}
+.abtn.pri{background:var(--p);color:#fff;border:none}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--brd);font-size:14px}
+details{background:#fff;border:1px solid var(--brd);border-radius:8px;padding:14px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{margin-top:8px;font-size:14px;color:#475569}
+.sbox-r{background:#fff;border:1px solid var(--brd);border-radius:8px;padding:16px;margin-bottom:16px}
+.sbox-r h4{font-size:12px;text-transform:uppercase;color:var(--mut);margin-bottom:10px;border-bottom:1px solid var(--brd);padding-bottom:6px}
+.slist{list-style:none;font-size:13px}.slist li{padding:7px 0;border-bottom:1px dashed var(--brd)}.slist strong{color:var(--p);display:block}
+.inp{width:100%;padding:9px;margin:5px 0 12px;border:1px solid #cbd5e1;border-radius:6px}
+footer{background:#1e293b;color:#94a3b8;padding:22px 20px;margin-top:30px;font-size:13px;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);justify-content:center;align-items:center;z-index:200}
+.mcont{background:#fff;width:90%;max-width:460px;border-radius:8px;padding:20px}
+.close{float:right;cursor:pointer;font-size:18px;color:var(--mut)}
+</style>
 </head>
 <body>
 
 <header>
-    <div class="header-top">
-        <div class="logo" onclick="showTab('home', document.querySelectorAll('.nav-link')[0])">
-            <div class="logo-icon">🎓</div>
-            <div class="logo-text">
-                <h1>Студент Онлайн</h1>
-                <span>Цифровая информационная платформа колледжа</span>
-            </div>
-        </div>
-        <div class="header-actions">
-            <button class="btn-outline" onclick="showTab('favorites', null)">⭐ Избранное <span class="badge" style="background:#f59e0b" id="favBadge">0</span></button>
-            <button class="btn-outline" onclick="openNotifs()">🔔 Уведомления <span class="badge" id="notifBadge">2</span></button>
-            <button class="btn-outline" onclick="openAdmin()">🔐 Админ</button>
-        </div>
+  <div class="htop">
+    <div class="logo" onclick="go('home',0)"><div class="logo-ic">🎓</div><div><b>Студент Онлайн 2.0</b><div style="font-size:12px;color:var(--mut)">Информационный портал колледжа</div></div></div>
+    <div>
+      <button class="btn-o" onclick="go('favs',-1)">⭐ Избранное <span class="badge" style="background:#f59e0b" id="fCnt">0</span></button>
+      <button class="btn-o" onclick="openM('nMod');document.getElementById('nCnt').style.display='none'">🔔 Уведомления <span class="badge" id="nCnt">2</span></button>
+      <button class="btn-o" onclick="openM('aMod')">🔐 Админ</button>
     </div>
-    <nav>
-        <div class="nav-inner">
-            <button class="nav-link active" onclick="showTab('home', this)">Главная</button>
-            <button class="nav-link" onclick="showTab('news', this)">Объявления</button>
-            <button class="nav-link" onclick="showTab('schedule', this)">Расписание</button>
-            <button class="nav-link" onclick="showTab('library', this)">Библиотека</button>
-            <button class="nav-link" onclick="showTab('events', this)">Мероприятия</button>
-            <button class="nav-link" onclick="showTab('calendar', this)">Календарь</button>
-            <button class="nav-link" onclick="showTab('faq', this)">Частые вопросы</button>
-            <button class="nav-link" onclick="showTab('feedback', this)">Обратная связь</button>
-        </div>
-    </nav>
+  </div>
+  <nav><div class="nav-in">
+    <button class="nav-l active" onclick="go('home',0)">Главная</button>
+    <button class="nav-l" onclick="go('news',1)">Объявления</button>
+    <button class="nav-l" onclick="go('sched',2)">Расписание</button>
+    <button class="nav-l" onclick="go('lib',3)">Библиотека</button>
+    <button class="nav-l" onclick="go('events',4)">Мероприятия</button>
+    <button class="nav-l" onclick="go('cal',5)">Календарь</button>
+    <button class="nav-l" onclick="go('faq',6)">Частые вопросы</button>
+    <button class="nav-l" onclick="go('fb',7)">Обратная связь</button>
+  </div></nav>
 </header>
 
-<div class="hero">
+<div class="hero"><div class="hero-in">
+  <h2>Добро пожаловать на портал «Студент Онлайн»</h2>
+  <p style="opacity:.9;margin-top:5px">Расписание занятий, объявления, методички и запись на мероприятия в одном окне.</p>
+  <div class="sbox"><input id="qInp" oninput="doSearch()" placeholder="Поиск по всему сайту (например: курсовая, информатика, фестиваль)..."><button onclick="doSearch()">Найти</button></div>
+</div></div>
+
+<div class="wrap">
+<main>
+  <div id="sRes" class="sec"><div style="display:flex;justify-content:space-between;margin-bottom:14px"><h2 class="stitle">Результаты поиска</h2><button class="btn-o" onclick="clearS()">✕ Закрыть</button></div><div id="sList"></div></div>
+
+  <div id="home" class="sec active">
+    <h2 class="stitle">📌 Важное сегодня</h2>
+    <div class="card srch"><div class="ctop"><span class="tag urg">Срочно</span><button class="fav" onclick="togFav(this,'Изменение расписания','Вторая пара переносится в актовый зал.')">☆ В избранное</button></div><h3>Изменение расписания занятий</h3><p>Вторая пара (Информатика) переносится из 304 аудитории в актовый зал.</p></div>
+    <div class="card srch"><div class="ctop"><span class="tag">Учёба</span><button class="fav" onclick="togFav(this,'Сдача практических работ','Закрыть долги до зачётной недели.')">☆ В избранное</button></div><h3>Срок сдачи практических работ</h3><p>Напоминаем студентам 1–3 курсов о необходимости сдать все лабораторные до пятницы.</p></div>
+    <h2 class="stitle" style="margin-top:20px">📚 Новое в библиотеке</h2>
+    <div class="card srch"><h3>📘 Методичка по курсовым работам (ГОСТ)</h3><p>Правила оформления титульного листа, таблиц и списка литературы.</p><button class="abtn" onclick="alert('📥 Скачивание: Методичка_ГОСТ.pdf')">⬇ Скачать PDF</button></div>
+  </div>
+
+  <div id="news" class="sec">
+    <h2 class="stitle">Все объявления</h2>
+    <div class="fbar">
+      <button class="fbtn active" onclick="flt('.n-it','cat','all',this)">Все</button>
+      <button class="fbtn" onclick="flt('.n-it','cat','urg',this)">Срочно</button>
+      <button class="fbtn" onclick="flt('.n-it','cat','std',this)">Учёба</button>
+      <button class="fbtn" onclick="flt('.n-it','cat','evt',this)">Мероприятия</button>
+    </div>
+    <div id="nCont">
+      <div class="card n-it srch" data-cat="urg"><div class="ctop"><spanclass="tag urg">Срочно</span><button class="fav" onclick="togFav(this,'Изменение расписания','Перенос пары в актовый зал.')">☆ В избранное</button></div><h3>Изменение расписания занятий</h3><p>Вторая пара (Информатика) переносится в актовый зал.</p></div>
+      <div class="card n-it srch" data-cat="std"><div class="ctop"><span class="tag">Учёба</span><button class="fav" onclick="togFav(this,'Повышенная стипендия','Приём документов в 105 каб.')">☆ В избранное</button></div><h3>Сбор заявок на повышенную стипендию</h3><p>Приём портфолио открыт до 20 числа в 105 кабинете.</p></div>
+      <div class="card n-it srch" data-cat="evt"><div class="ctop"><span class="tag">Мероприятия</span><button class="fav" onclick="togFav(this,'IT-хакатон','Регистрация команд 2-4 человека.')">☆ В избранное</button></div><h3>Открыта регистрация на IT-хакатон</h3><p>Приглашаются команды от 2 до 4 человек. Участие бесплатное.</p></div>
+    </div>
+  </div>
+
+  <div id="sched" class="sec">
+    <h2 class="stitle">Расписание занятий (Группа ИС-21)</h2>
+    <div class="card srch"><table><tr><th>Время</th><th>Предмет</th><th>Аудитория</th><th>Преподаватель</th></tr>
+      <tr><td>08:30–10:00</td><td>Высшая математика</td><td>Ауд. 201</td><td>Смирнова Е.В.</td></tr>
+      <tr><td>10:15–11:45</td><td>Информатика</td><td><b>Актовый зал (Перенос)</b></td><td>Козлов А.И.</td></tr>
+      <tr><td>12:15–13:45</td><td>Иностранный язык</td><td>Ауд. 112</td><td>Петрова М.С.</td></tr>
+      <tr><td>14:00–15:30</td><td>Физкультура</td><td>Спортзал</td><td>Волков Д.Н.</td></tr>
+    </table></div>
+  </div>
+
+  <div id="lib" class="sec">
+    <h2 class="stitle">Электронная библиотека</h2>
+    <div class="card srch"><h3>📘 Методичка по курсовым и дипломным работам (ГОСТ)</h3><p>Требования к оформлению текста и списка источников.</p><button class="abtn" onclick="alert('📥 Загрузка: Методичка_ГОСТ.pdf')">⬇ Скачать PDF</button></div>
